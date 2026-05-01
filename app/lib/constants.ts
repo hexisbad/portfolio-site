@@ -29,12 +29,11 @@ export interface SocialLink {
 
 export const projects: Project[] = [
   {
-    title: "Project One",
+    title: "Customizable Shader Gradient",
     description:
-      "Details coming soon.",
-    tags: ["React", "TypeScript", "Node.js", "WebSocket"],
-    href: "#",
-    github: "#",
+      "An interactive playground for a GLSL gradient: pick your palette, drag the canvas to reshape the field, then download the shader or share a link to your creation.",
+    tags: ["GLSL", "React Three Fiber", "Three.js", "TypeScript"],
+    href: "/projects/shader-gradient",
     featured: true,
   },
   {

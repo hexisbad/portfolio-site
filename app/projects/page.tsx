@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Section from "../components/layout/Section";
 import SectionHeading from "../components/ui/SectionHeading";
 import BentoGrid from "../components/ui/BentoGrid";
@@ -16,24 +17,36 @@ export default function ProjectsPage() {
           subtitle="Everything I've built"
         />
         <BentoGrid>
-          {projects.map((project, i) => (
-            <BentoCard
-              key={project.title}
-              colSpan={i === 0 ? 2 : 1}
-            >
-              <h3 className="text-xl font-semibold text-foreground mb-2">
-                {project.title}
-              </h3>
-              <p className="text-sm text-foreground/50 mb-4 leading-relaxed">
-                {project.description}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {project.tags.map((tag) => (
-                  <Badge key={tag}>{tag}</Badge>
-                ))}
-              </div>
-            </BentoCard>
-          ))}
+          {projects.map((project, i) => {
+            const isInternal =
+              project.href && project.href !== "#" && project.href.startsWith("/");
+            return (
+              <BentoCard
+                key={project.title}
+                colSpan={i === 0 ? 2 : 1}
+                className={isInternal ? "hover:border-violet/50" : ""}
+              >
+                {isInternal && (
+                  <Link
+                    href={project.href!}
+                    aria-label={project.title}
+                    className="absolute inset-0 z-10"
+                  />
+                )}
+                <h3 className="text-xl font-semibold text-foreground mb-2">
+                  {project.title}
+                </h3>
+                <p className="text-sm text-foreground/50 mb-4 leading-relaxed">
+                  {project.description}
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <Badge key={tag}>{tag}</Badge>
+                  ))}
+                </div>
+              </BentoCard>
+            );
+          })}
         </BentoGrid>
       </Section>
     </div>

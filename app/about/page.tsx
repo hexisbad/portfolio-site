@@ -17,7 +17,7 @@ export default function AboutPage() {
         <div className="max-w-2xl">
           <p className="text-foreground/70 leading-relaxed mb-4">
             I&apos;m a frontend developer who loves crafting interactive,
-            visually rich web experiences. I specialize in React, TypeScript, and
+            visually rich experiences. I specialize in React, TypeScript, and
             creative coding with Three.js and GSAP.
           </p>
           <p className="text-foreground/70 leading-relaxed">

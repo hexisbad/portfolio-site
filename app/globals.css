@@ -29,6 +29,15 @@ body {
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
+/* Navbar glass effect */
+nav.fixed {
+  background: rgba(10, 10, 15, 0.55);
+  backdrop-filter: blur(56px) saturate(180%);
+  -webkit-backdrop-filter: blur(56px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.4);
+}
+
 /* sticky note style */
 .post-it {
   background: #3d3d5b;

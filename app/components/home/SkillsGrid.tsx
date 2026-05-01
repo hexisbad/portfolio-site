@@ -36,7 +36,7 @@ export default function SkillsGrid() {
                 {cat.skills.map((skill) => (
                   <Badge
                     key={skill}
-                    className="text-sm text-foreground/60"
+                    className="text-sm text-foreground/60 mx-1"
                   >
                     {skill}
                   </Badge>

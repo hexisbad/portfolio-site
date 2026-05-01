@@ -76,6 +76,7 @@ export default function HeroSection({ ready = true }: HeroSectionProps) {
       <h1
         ref={nameRef}
         className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight text-foreground"
+        style={{ textShadow: "0 2px 4px rgba(10,10,10,0.5), 0 4px 24px rgba(10,10,10,0.7), 0 0 60px rgba(10,10,10,0.4)" }}
       >
         Advaith Kometh
       </h1>

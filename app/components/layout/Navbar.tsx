@@ -1,11 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
 import { navLinks } from "@/app/lib/constants";
 
 export default function Navbar() {
@@ -14,42 +12,23 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const pathname = usePathname();
 
-  useGSAP(() => {
-    // Hide on scroll down, show on scroll up
-    ScrollTrigger.create({
-      start: "top top",
-      end: "max",
-      onUpdate: (self) => {
-        if (!navRef.current) return;
-        if (self.direction === 1 && self.scroll() > 80) {
-          gsap.to(navRef.current, {
-            y: -100,
-            duration: 0.3,
-            ease: "power2.out",
-          });
-        } else {
-          gsap.to(navRef.current, {
-            y: 0,
-            duration: 0.3,
-            ease: "power2.out",
-          });
-        }
-      },
-    });
 
-    // Backdrop blur after scroll
-    ScrollTrigger.create({
-      start: "top -20",
-      end: "max",
-      onEnter: () =>
-        navRef.current?.classList.add("backdrop-blur-md", "bg-background/60"),
-      onLeaveBack: () =>
-        navRef.current?.classList.remove(
-          "backdrop-blur-md",
-          "bg-background/60"
-        ),
-    });
-  });
+  // Hide on scroll down, show on scroll up — tracked explicitly for reliability
+  useEffect(() => {
+    let lastY = window.scrollY;
+    const onScroll = () => {
+      const y = window.scrollY;
+      if (!navRef.current) return;
+      if (y > lastY && y > 80) {
+        gsap.to(navRef.current, { y: -100, duration: 0.3, ease: "power2.out" });
+      } else if (y < lastY) {
+        gsap.to(navRef.current, { y: 0, duration: 0.3, ease: "power2.out" });
+      }
+      lastY = y;
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   const toggleMenu = () => {
     const next = !menuOpen;

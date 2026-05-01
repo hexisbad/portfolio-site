@@ -18,7 +18,7 @@ export default function Scene3d({ className, scrollProgress, sceneReady }: Scene
   return (
     <Canvas
       className={className}
-      gl={{ alpha: true }}
+      gl={{ alpha: true, preserveDrawingBuffer: true }}
       camera={{ position: [0, 0, 0], fov: 45 }}
       dpr={isMobile ? 1 : [1, 1.5]}
     >

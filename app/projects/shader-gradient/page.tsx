@@ -12,6 +12,8 @@ import {
   buildShaderSource,
   buildShareUrl,
   decodeGradient,
+  SPEED_MAX,
+  SPEED_MIN,
   type GradientState,
 } from "./shareCodec";
 
@@ -67,6 +69,12 @@ function ShaderGradientPageInner() {
         ? s
         : { ...s, colors: s.colors.filter((_, idx) => idx !== i) }
     );
+
+  const updateSpeed = (value: number) =>
+    setState((s) => ({
+      ...s,
+      speed: Math.min(SPEED_MAX, Math.max(SPEED_MIN, value)),
+    }));
 
   const reset = () => setState(DEFAULT_STATE);
 
@@ -180,7 +188,7 @@ function ShaderGradientPageInner() {
         </div>
 
         {/* Controls */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="mt-8 grid grid-cols-1 lg:grid-cols-4 gap-6">
           <div className="lg:col-span-2 rounded-2xl border border-border/50 p-5">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-sm font-semibold text-foreground/80 uppercase tracking-wider">
@@ -227,6 +235,37 @@ function ShaderGradientPageInner() {
                   + Add color
                 </button>
               )}
+            </div>
+          </div>
+
+          <div className="lg:col-span-1/2 rounded-2xl border border-border/50 p-5">
+            <div className="flex relative items-center justify-between mb-3">
+              <h2 className="text-sm font-semibold text-foreground/80 uppercase tracking-wider">
+                Motion
+              </h2>
+              <Button className="font-mono absolute right-0 top-0 text-xs text-foreground/60 p-0" 
+                onClick={()=> updateSpeed(1)}
+                variant="ghost"
+
+              >
+                {state.speed.toFixed(2)}×
+              </Button>
+            </div>
+            <div className="flex flex-col items-center gap-3 mt-2">
+              <span className="text-xs text-foreground/40 w-10 text-center">
+                fast
+              </span>
+              <input
+                type="range"
+                min={SPEED_MIN}
+                max={SPEED_MAX}
+                step={0.05}
+                value={state.speed}
+                onChange={(e) => updateSpeed(Number(e.target.value))}
+                className="flex-1 accent-violet cursor-pointer [writing-mode:sideways-lr]"
+                aria-label="Animation speed"
+              />
+              <span className="text-xs text-foreground/40 w-10 text-center">slow</span>
             </div>
           </div>
 

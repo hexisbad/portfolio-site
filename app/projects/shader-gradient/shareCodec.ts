@@ -5,7 +5,16 @@ export interface GradientState {
   speed: number;
 }
 
+export const SPEED_MIN = 0.1;
+export const SPEED_MAX = 3;
+export const SCALE_MIN = 0.25;
+export const SCALE_MAX = 4;
+
 const HEX_RE = /^#?[0-9a-fA-F]{6}$/;
+
+function clamp(value: number, min: number, max: number): number {
+  return Math.min(max, Math.max(min, value));
+}
 
 function normalizeHex(input: string): string | null {
   if (!HEX_RE.test(input)) return null;
@@ -37,9 +46,13 @@ export function decodeGradient(
   const r = params.get("r");
   if (r !== null && Number.isFinite(Number(r))) out.rotation = Number(r);
   const s = params.get("s");
-  if (s !== null && Number.isFinite(Number(s))) out.scale = Number(s);
+  if (s !== null && Number.isFinite(Number(s))) {
+    out.scale = clamp(Number(s), SCALE_MIN, SCALE_MAX);
+  }
   const t = params.get("t");
-  if (t !== null && Number.isFinite(Number(t))) out.speed = Number(t);
+  if (t !== null && Number.isFinite(Number(t))) {
+    out.speed = clamp(Number(t), SPEED_MIN, SPEED_MAX);
+  }
   return Object.keys(out).length ? out : null;
 }
 

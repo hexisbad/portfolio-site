@@ -8,6 +8,7 @@ import BentoGrid from "../ui/BentoGrid";
 import BentoCard from "../ui/BentoCard";
 import Badge from "../ui/Badge";
 import Button from "../ui/Button";
+import Link from "next/link";
 import { projects } from "@/app/lib/constants";
 import { staggerFadeUp } from "@/app/lib/animations";
 
@@ -29,12 +30,21 @@ export default function FeaturedProjects() {
       />
       <div ref={gridRef}>
         <BentoGrid  className="min-h-100vh">
-          {featured.map((project, i) => (
+          {featured.map((project, i) => {
+            const isInternal = project.href && project.href !== "#" && project.href.startsWith("/");
+            return (
             <BentoCard
               key={project.title}
               colSpan={i === 0 ? 2 : 1}
               data-card
             >
+              {isInternal && (
+                <Link 
+                  href={project.href!}
+                  aria-label={project.title}
+                  className="absolute inset-0 z-10"
+                />
+              )}
               <div className="flex gap-4 w-full">
                 <div className="flex-1 min-w-0">
                   <h3 className="text-xl font-semibold text-white mb-2">
@@ -51,7 +61,7 @@ export default function FeaturedProjects() {
                 </div>
               </div>
             </BentoCard>
-          ))}
+          )})}
         </BentoGrid>
       </div>
       <div className="mt-8 text-center">

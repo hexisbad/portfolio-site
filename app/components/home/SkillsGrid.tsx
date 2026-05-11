@@ -8,7 +8,7 @@ import BentoGrid from "../ui/BentoGrid";
 import BentoCard from "../ui/BentoCard";
 import { skillCategories } from "@/app/lib/constants";
 import { staggerFadeUp } from "@/app/lib/animations";
-import Badge from "../ui/Badge";
+import TagBadge from "../ui/TagBadge";
 
 export default function SkillsGrid() {
   const gridRef = useRef<HTMLDivElement>(null);
@@ -32,14 +32,13 @@ export default function SkillsGrid() {
               <h3 className="text-lg font-semibold text-white mb-3 mr-3">
                 {cat.name}
               </h3>
-              <ul className="space-y-1.5">
+              <ul className="flex flex-wrap gap-1.5">
                 {cat.skills.map((skill) => (
-                  <Badge
+                  <TagBadge
                     key={skill}
-                    className="text-sm text-foreground/60 mx-1"
-                  >
-                    {skill}
-                  </Badge>
+                    tag={skill}
+                    className="mx-1"
+                  />
                 ))}
               </ul>
             </BentoCard>

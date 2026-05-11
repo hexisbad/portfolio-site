@@ -5,7 +5,7 @@ import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
 import Section from "../components/layout/Section";
 import SectionHeading from "../components/ui/SectionHeading";
-import Badge from "../components/ui/Badge";
+import TagBadge from "../components/ui/TagBadge";
 import Button from "../components/ui/Button";
 import { experiences, VISIBLE_EXPERIENCE_COUNT } from "../lib/constants";
 import { staggerFadeUp } from "../lib/animations";
@@ -26,9 +26,9 @@ function ExperienceEntry({ exp }: { exp: (typeof experiences)[0] }) {
       <p className="text-sm text-foreground/50 leading-relaxed mb-3">
         {exp.description}
       </p>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-2 z-10">
         {exp.tags.map((tag) => (
-          <Badge key={tag}>{tag}</Badge>
+          <TagBadge key={tag} tag={tag} />
         ))}
       </div>
     </>

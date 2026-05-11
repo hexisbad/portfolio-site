@@ -6,7 +6,7 @@ import Section from "../layout/Section";
 import SectionHeading from "../ui/SectionHeading";
 import BentoGrid from "../ui/BentoGrid";
 import BentoCard from "../ui/BentoCard";
-import Badge from "../ui/Badge";
+import TagBadge from "../ui/TagBadge";
 import Button from "../ui/Button";
 import Link from "next/link";
 import { projects } from "@/app/lib/constants";
@@ -54,9 +54,12 @@ export default function FeaturedProjects() {
                     {project.description}
                   </p>
                 </div>
-                <div className="flex flex-col gap-1.5 items-end shrink-0">
+                <div className="relative z-20 flex flex-col gap-1.5 items-end shrink-0">
+                  <p className="text-xs font-mono uppercase tracking-wider text-foreground/40">
+                    Tech used
+                  </p>
                   {project.tags.map((tag) => (
-                    <Badge key={tag}>{tag}</Badge>
+                    <TagBadge key={tag} tag={tag} />
                   ))}
                 </div>
               </div>

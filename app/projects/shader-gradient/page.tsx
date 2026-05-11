@@ -8,6 +8,7 @@ import Section from "../../components/layout/Section";
 import Button from "../../components/ui/Button";
 import { useMobile } from "../../lib/useMobile";
 import InteractiveShader, { MAX_COLORS } from "./InteractiveShader";
+import ColorSwatch from "./ColorSwatch";
 import {
   buildShaderSource,
   buildShareUrl,
@@ -200,31 +201,15 @@ function ShaderGradientPageInner() {
             </div>
             <div className="flex flex-wrap gap-3">
               {state.colors.map((c, i) => (
-                <div
+                <ColorSwatch
                   key={i}
-                  className="flex items-center gap-2 rounded-lg border border-border/50 pl-2 pr-1 py-1"
-                >
-                  <input
-                    type="color"
-                    value={c}
-                    onChange={(e) => updateColor(i, e.target.value)}
-                    className="h-8 w-8 rounded cursor-pointer bg-transparent border-0"
-                    aria-label={`Color ${i + 1}`}
-                  />
-                  <span className="font-mono text-xs text-foreground/60">
-                    {c.toUpperCase()}
-                  </span>
-                  {state.colors.length > 2 && (
-                    <button
-                      type="button"
-                      onClick={() => removeColor(i)}
-                      className="ml-1 h-6 w-6 grid place-items-center rounded text-foreground/40 hover:text-rose hover:bg-rose/10 transition-colors"
-                      aria-label={`Remove color ${i + 1}`}
-                    >
-                      ×
-                    </button>
-                  )}
-                </div>
+                  index={i}
+                  value={c}
+                  onChange={(hex) => updateColor(i, hex)}
+                  onRemove={
+                    state.colors.length > 2 ? () => removeColor(i) : undefined
+                  }
+                />
               ))}
               {state.colors.length < MAX_COLORS && (
                 <button

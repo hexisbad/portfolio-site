@@ -1,0 +1,30 @@
+.tagged-color-picker.react-colorful {
+  width: 200px;
+  height: 180px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid color-mix(in oklab, var(--border, #2a2a3a) 50%, transparent);
+  background: rgba(10, 10, 20, 0.8);
+}
+
+.tagged-color-picker .react-colorful__saturation {
+  border-radius: 0;
+  border-bottom: 1px solid color-mix(in oklab, var(--border, #2a2a3a) 60%, transparent);
+}
+
+.tagged-color-picker .react-colorful__hue {
+  height: 18px;
+  border-radius: 0;
+}
+
+.tagged-color-picker .react-colorful__pointer {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.6);
+}
+
+.tagged-color-picker .react-colorful__saturation-pointer {
+  width: 16px;
+  height: 16px;
+}
